@@ -25,6 +25,8 @@
          ★意図: %1$03d … 1番目の数字を3けたにそろえる(25 → 025)。%2$s … 2番目の文字(名前)を入れる。 -->
     <string name="title_pokemon_detail">ポケモンの詳細</string>
     <string name="format_pokemon_info">No.%1$03d  %2$s</string>
+    <!--【一覧表示】手順３: 一覧の1行に出す図鑑番号(25 → No.025) -->
+    <string name="format_pokemon_number">No.%1$03d</string>
     <!--【画面移動】手順３: 一覧画面で使う文言 -->
     <string name="action_open_list">図鑑一覧</string>
     <string name="title_pokemon_list">ポケモン図鑑</string>

@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.pokesample.databinding.ActivityPokemonListBinding
 import com.example.pokesample.network.PokeApiClient
 import kotlinx.coroutines.launch
@@ -46,6 +47,12 @@ class PokemonListActivity : AppCompatActivity() {
         binding.toolbar.setNavigationOnClickListener {
             finish()
         }
+
+        //【一覧表示】手順２--- RecyclerView に「並べ方」(LayoutManager)をセットする -----
+        // ★意図: LayoutManager は「レーンの並べ方」を決める係。
+        //   LinearLayoutManager = 縦に1列で並べる(あとの手順で GridLayoutManager = 格子状 に切り替える)。
+        //   これを忘れると、Adapter をセットしても一覧が何も表示されない(よくある失敗)。
+        binding.rvPokemon.layoutManager = LinearLayoutManager(this)
 
         pokeApiClient = PokeApiClient()
 

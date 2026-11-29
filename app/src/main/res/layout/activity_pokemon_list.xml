@@ -35,9 +35,21 @@
         android:layout_height="0dp"
         android:layout_weight="1">
 
-        <!-- ★【授業で書く場所】ここに RecyclerView(一覧)を置く
-             FrameLayout は「後に書いたものほど上に重なる」ので、
-             RecyclerView は下のエラー表示・ローディング表示より「前(上の行)」に書くこと。 -->
+        <!-- 【一覧表示】手順２: RecyclerView (お店のレーン)
+             ★意図: 一覧を流す「レーン」を画面に置く。お皿(item_pokemon.xml)はこの上を流れる。
+             ・FrameLayout は「後に書いたものほど上に重なる」ので、
+               下のエラー表示・ローディング表示より「前(上の行)」に書く。
+             ・paddingVertical + clipToPadding="false" … 一覧の上下に少し余白をとりつつ、
+               スクロールしたときはその余白の部分にもカードが見えるようにする。
+             ・tools:listitem / tools:itemCount … プレビューの中だけ、お皿を5枚並べて見せる(実行すると消える)。 -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvPokemon"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingVertical="8dp"
+            tools:itemCount="5"
+            tools:listitem="@layout/item_pokemon" />
 
         <!-- 仮の文字: 今は「何匹取得できたか」を表示する。RecyclerView を作ったら消してよい -->
         <TextView
