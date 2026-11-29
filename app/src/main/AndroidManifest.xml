@@ -22,6 +22,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!--【画面移動】手順３: 一覧画面を登録する
+             ★意図: Activity は、ここに書かないと開けない(書き忘れるとアプリが落ちる)。
+             exported="false" … このアプリの中からだけ開ける(ほかのアプリからは開けない)。
+             parentActivityName … 「親は MainActivity」という関係を伝えておく。 -->
+        <activity
+            android:name=".PokemonListActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
     </application>
 
 </manifest>

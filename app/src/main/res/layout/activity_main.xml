@@ -17,9 +17,23 @@
         android:text="@string/title_api_test"
         android:textAppearance="?attr/textAppearanceTitleMedium"
         android:textColor="?android:attr/textColorSecondary"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/btOpenList"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <!--【画面移動】手順３: 一覧画面(PokemonListActivity)を開くボタン
+         ★意図: タイトルと同じ行の右端に、文字だけのボタン(TextButton)として置く。
+         この画面は縦にいっぱいなので、ボタンを1段増やすと小さいスマホで下がはみ出してしまう。
+         タイトルの横なら、画面の高さを増やさずに済む。 -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btOpenList"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/action_open_list"
+        app:layout_constraintBottom_toBottomOf="@id/tvStep2Title"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tvStep2Title" />
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/tilPokemonId"
