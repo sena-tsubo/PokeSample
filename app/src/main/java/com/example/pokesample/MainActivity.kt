@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.view.inputmethod.EditorInfo
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -104,12 +105,31 @@ class MainActivity : AppCompatActivity() {
             soundPlayerManager.playCry(cryUrl)
         }
 
-        //【画面移動】手順３--- 「図鑑一覧」ボタンで一覧画面を開く -----
-        // ★意図: Intent は「この画面を開いてください」という依頼書。
-        //   Intent(今の画面, 開きたい画面::class.java) を作って startActivity に渡すと、新しい画面が上に積まれる。
-        binding.btOpenList.setOnClickListener {
-            val intent = Intent(this, PokemonListActivity::class.java)
-            startActivity(intent)
+        //【検索画面の改善】手順６--- キーボードの「検索」ボタンでも検索できるようにする -----
+        // ★意図: 番号を打ったあと、指を画面の検索ボタンまで動かさなくても、
+        //   キーボード右下の「検索」でそのまま検索できる(現場のアプリでは当たり前の動き)。
+        //   performClick() は「検索ボタンを押したことにする」。検索の処理を2か所に書かずに済む。
+        binding.etPokemonId.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                binding.btSearch.performClick()
+                true
+            } else {
+                false
+            }
+        }
+
+        //【画面移動】手順３→手順６--- ツールバー右上の「図鑑一覧」で一覧画面を開く -----
+        // ★意図: メニューの項目が押されると、押された項目(item)が届く。
+        //   item.itemId で「どの項目か」を見分けて、処理したら true(処理しました)を返す。
+        //   Intent は「この画面を開いてください」という依頼書。
+        binding.toolbar.setOnMenuItemClickListener { item ->
+            if (item.itemId == R.id.action_open_list) {
+                val intent = Intent(this, PokemonListActivity::class.java)
+                startActivity(intent)
+                true
+            } else {
+                false
+            }
         }
     }
 

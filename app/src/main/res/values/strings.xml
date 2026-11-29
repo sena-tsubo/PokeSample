@@ -1,6 +1,12 @@
 <resources>
     <string name="app_name">PokeSample</string>
-    <string name="title_api_test">PokeAPI 検索テスト</string>
+    <!--【検索画面の改善】手順６: ツールバーのタイトル・画面に直書きしていた文字をここに集める
+         ★意図: 文字を strings.xml に集めておくと、直すときはここだけで済む。
+         英語版を作るときも values-en/strings.xml を足すだけでよく、現場では必ずこうする。 -->
+    <string name="title_search">ポケモン検索</string>
+    <string name="action_play_cry">ポケモンの鳴き声を再生</string>
+    <string name="cd_pokemon_image">検索したポケモンの画像</string>
+    <string name="section_bgm">BGM</string>
     <string name="hint_pokemon_id">図鑑番号 (例: 25)</string>
     <string name="action_search">検索</string>
     <string name="default_pokemon_info">番号を入力して検索してください</string>
@@ -10,7 +16,7 @@
     <string name="success_pokemon_found">取得に成功しました！</string>
     <string name="loading_message">検索中…</string>
     <!--【画面移動】手順３: 一覧画面で使う文言 -->
-    <string name="action_open_list">図鑑一覧 ›</string>
+    <string name="action_open_list">図鑑一覧</string>
     <string name="title_pokemon_list">ポケモン図鑑</string>
     <string name="action_back">戻る</string>
     <string name="list_placeholder">ここにポケモンの一覧が表示されます</string>

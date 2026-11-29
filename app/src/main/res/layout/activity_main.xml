@@ -1,168 +1,202 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- ==========================================
+     【検索画面の改善】手順６: 検索画面 (MainActivity)
+     ★意図: 現場のアプリでよく見る「ツールバー + スクロールできる中身」の形にする。
+       ・一番外側は FrameLayout … 中身の上に、ローディング表示を「重ねる」ため
+       ・中身は NestedScrollView … 小さいスマホや横向きでも、はみ出さずにスクロールできる
+       ・文字の大きさ・太さは個別に決めず、テーマの文字スタイル(textAppearance)にそろえる
+     ========================================== -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?android:attr/colorBackground"
-    android:padding="24dp">
+    tools:context=".MainActivity">
 
-    <TextView
-        android:id="@+id/tvStep2Title"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="@string/title_api_test"
-        android:textAppearance="?attr/textAppearanceTitleMedium"
-        android:textColor="?android:attr/textColorSecondary"
-        app:layout_constraintEnd_toStartOf="@+id/btOpenList"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-    <!--【画面移動】手順３: 一覧画面(PokemonListActivity)を開くボタン
-         ★意図: タイトルと同じ行の右端に、文字だけのボタン(TextButton)として置く。
-         この画面は縦にいっぱいなので、ボタンを1段増やすと小さいスマホで下がはみ出してしまう。
-         タイトルの横なら、画面の高さを増やさずに済む。 -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btOpenList"
-        style="@style/Widget.Material3.Button.TextButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/action_open_list"
-        app:layout_constraintBottom_toBottomOf="@id/tvStep2Title"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/tvStep2Title" />
-
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/tilPokemonId"
-        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="16dp"
-        app:layout_constraintEnd_toStartOf="@+id/btSearch"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvStep2Title">
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/etPokemonId"
+        <!-- 上の帯 (ツールバー)
+             ★意図: 一覧画面と同じ MaterialToolbar にして、アプリ全体の見た目をそろえる。
+             app:menu … 右上に「図鑑一覧」を出す(中身は res/menu/menu_main.xml)。 -->
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/hint_pokemon_id"
-            android:inputType="number"
-            android:maxLines="1" />
-    </com.google.android.material.textfield.TextInputLayout>
+            android:layout_height="?attr/actionBarSize"
+            app:menu="@menu/menu_main"
+            app:title="@string/title_search" />
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btSearch"
-        android:layout_width="wrap_content"
-        android:layout_height="60dp"
-        android:text="@string/action_search"
-        app:cornerRadius="12dp"
-        app:layout_constraintBottom_toBottomOf="@+id/tilPokemonId"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/tilPokemonId" />
+        <!-- スクロールできる中身
+             ★意図: 高さ 0dp + layout_weight="1" で「ツールバーの残り全部」を使う。
+             fillViewport="true" … 中身が短いときも、画面の下まで背景を広げる。 -->
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true">
 
-    <ImageView
-        android:id="@+id/ivPokemon"
-        android:layout_width="200dp"
-        android:layout_height="200dp"
-        android:layout_marginTop="32dp"
-        android:contentDescription="ポケモン画像"
-        android:scaleType="fitCenter"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tilPokemonId" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="24dp">
 
-    <TextView
-        android:id="@+id/tvPokemonInfo"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:text="@string/default_pokemon_info"
-        android:textAlignment="center"
-        android:textAppearance="?attr/textAppearanceTitleLarge"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/ivPokemon" />
+                <!-- ==========================================
+                     検索エリア (入力欄 + 検索ボタン)
+                     ========================================== -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btPlayApiCry"
-        style="@style/Widget.Material3.Button.TonalButton"
-        android:layout_width="0dp"
-        android:layout_height="60dp"
-        android:layout_marginTop="32dp"
-        android:enabled="false"
-        android:text="ポケモンの鳴き声を再生"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        app:icon="@android:drawable/ic_media_play"
-        app:iconGravity="textStart"
-        app:cornerRadius="12dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvPokemonInfo" />
+                    <!-- ★意図:
+                         startIconDrawable … 入力欄の左に虫めがね。「ここは検索欄」とひと目でわかる。
+                         imeOptions="actionSearch" … キーボードの右下のボタンが「検索(虫めがね)」になる。
+                         maxLength="4" … 図鑑番号は最大4けたなので、それ以上は打てないようにする。 -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilPokemonId"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        app:startIconDrawable="@drawable/ic_search_24">
 
-    <View
-        android:id="@+id/dividerBottom"
-        android:layout_width="0dp"
-        android:layout_height="1dp"
-        android:layout_marginTop="24dp"
-        android:background="?android:attr/listDivider"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btPlayApiCry" />
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etPokemonId"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="@string/hint_pokemon_id"
+                            android:imeOptions="actionSearch"
+                            android:inputType="number"
+                            android:maxLength="4"
+                            android:maxLines="1" />
+                    </com.google.android.material.textfield.TextInputLayout>
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btSamplePlay"
-        android:layout_width="0dp"
-        android:layout_height="60dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="8dp"
-        android:text="@string/action_play_bg"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        app:icon="@android:drawable/ic_media_play"
-        app:iconGravity="textStart"
-        app:cornerRadius="12dp"
-        app:layout_constraintEnd_toStartOf="@+id/btStop"
-        app:layout_constraintHorizontal_weight="1"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/dividerBottom" />
+                    <!-- ★意図: 入力欄(高さ56dp)と見た目の高さをそろえるため、
+                         ボタンの上下の透明な余白(inset)を 0 にして、高さを 56dp にする。 -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btSearch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="56dp"
+                        android:layout_marginStart="12dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="@string/action_search" />
+                </LinearLayout>
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btStop"
-        style="@style/Widget.Material3.Button.OutlinedButton"
-        android:layout_width="0dp"
-        android:layout_height="60dp"
-        android:layout_marginStart="8dp"
-        android:enabled="false"
-        android:text="@string/action_stop_bg"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        app:icon="@android:drawable/ic_media_pause"
-        app:iconGravity="textStart"
-        app:cornerRadius="12dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_weight="1"
-        app:layout_constraintStart_toEndOf="@+id/btSamplePlay"
-        app:layout_constraintTop_toTopOf="@id/btSamplePlay" />
+                <!-- ==========================================
+                     検索結果エリア (カード)
+                     ★意図: 「画像・情報・鳴き声ボタン」は1匹分のまとまり。
+                       カードで囲むと、どこからどこまでが1つの結果なのかがひと目でわかる。
+                     ========================================== -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardResult"
+                    style="@style/Widget.Material3.CardView.Outlined"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp">
 
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <ImageView
+                            android:id="@+id/ivPokemon"
+                            android:layout_width="180dp"
+                            android:layout_height="180dp"
+                            android:contentDescription="@string/cd_pokemon_image"
+                            android:scaleType="fitCenter" />
+
+                        <TextView
+                            android:id="@+id/tvPokemonInfo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="@string/default_pokemon_info"
+                            android:textAlignment="center"
+                            android:textAppearance="?attr/textAppearanceTitleLarge" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btPlayApiCry"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:enabled="false"
+                            android:text="@string/action_play_cry"
+                            app:icon="@android:drawable/ic_media_play"
+                            app:iconGravity="textStart" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- ==========================================
+                     BGM エリア
+                     ★意図: 区切り線の代わりに「BGM」という小見出しを置く。
+                       何のボタンなのかが文字でわかるほうが、使う人に親切。
+                     ========================================== -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="32dp"
+                    android:text="@string/section_bgm"
+                    android:textAppearance="?attr/textAppearanceTitleSmall"
+                    android:textColor="?attr/colorPrimary" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btSamplePlay"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:text="@string/action_play_bg"
+                        app:icon="@android:drawable/ic_media_play"
+                        app:iconGravity="textStart" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btStop"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:enabled="false"
+                        android:text="@string/action_stop_bg"
+                        app:icon="@android:drawable/ic_media_pause"
+                        app:iconGravity="textStart" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
+
+    <!-- ==========================================
+         ローディング画面 (通信中だけ表示する)
+         ★意図: 一番最後に書く + elevation を高くする → ツールバーも含めて、すべての上に重なる。
+           clickable="true" で、通信中は後ろのボタンを押せなくする。
+         ========================================== -->
     <FrameLayout
         android:id="@+id/loadingOverlay"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
         android:clickable="true"
         android:elevation="16dp"
         android:focusable="true"
         android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
         tools:visibility="visible">
 
         <com.google.android.material.card.MaterialCardView
@@ -199,4 +233,4 @@
         </com.google.android.material.card.MaterialCardView>
     </FrameLayout>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ==========================================
+     【画面移動】手順３: ポケモン一覧画面 (PokemonListActivity)
+     ★意図: 「上にツールバー、その下に中身」という、アプリでよく見る2段の形。
+       縦に順番に並べるだけなので、LinearLayout(vertical) が向いている。
+     ========================================== -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/listRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:orientation="vertical"
+    tools:context=".PokemonListActivity">
+
+    <!-- 上の帯 (ツールバー)
+         ★意図: 画面の名前と「戻る」矢印を表示する、現場でおなじみの部品(MaterialToolbar)。
+         navigationIcon … 左上の「←」。押したときの動きは PokemonListActivity で決める。 -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:navigationContentDescription="@string/action_back"
+        app:navigationIcon="?attr/homeAsUpIndicator"
+        app:title="@string/title_pokemon_list" />
+
+    <!-- 中身を置く場所
+         ★意図: 高さ 0dp + layout_weight="1" で「ツールバーの残り全部」を使う。
+         FrameLayout にしたのは、このあと一覧(RecyclerView)の上に
+         ローディング表示などを「重ねて」置くため(第1章のローディング画面と同じ考え方)。 -->
+    <FrameLayout
+        android:id="@+id/listContent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- ★【授業で書く場所】ここに RecyclerView(一覧)を置く
+             FrameLayout は「後に書いたものほど上に重なる」ので、
+             RecyclerView は下のエラー表示・ローディング表示より「前(上の行)」に書くこと。 -->
+
+        <!-- 仮の文字: 今は「何匹取得できたか」を表示する。RecyclerView を作ったら消してよい -->
+        <TextView
+            android:id="@+id/tvPlaceholder"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:padding="24dp"
+            android:text="@string/list_placeholder"
+            android:textAppearance="?attr/textAppearanceBodyLarge"
+            android:textColor="?android:attr/textColorSecondary" />
+
+        <!-- 【一覧の状態表示】手順５: エラー表示 (通信に失敗したときだけ表示する)
+             ★意図: エラーのときに何も出ないと、使う人は「壊れた？」と思う。
+             「何が起きたか」と「次にできること(再読み込み)」をセットで見せるのが現場の定番。 -->
+        <LinearLayout
+            android:id="@+id/errorView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/error_list_load"
+                android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btRetry"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/action_retry"
+                app:cornerRadius="12dp" />
+        </LinearLayout>
+
+        <!-- 【一覧の状態表示】手順５: ローディング表示 (通信中だけ表示する)
+             ★意図: 第1章の検索画面と同じ「中央の半透明カード」。画面ごとに見た目をそろえる。
+             一番最後に書いて一番上に重ね、clickable="true" で通信中は後ろを押せないようにする。 -->
+        <FrameLayout
+            android:id="@+id/loadingOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clickable="true"
+            android:elevation="16dp"
+            android:focusable="true"
+            android:visibility="gone">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                app:cardBackgroundColor="@color/loading_scrim"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="32dp"
+                    android:paddingVertical="24dp">
+
+                    <com.google.android.material.progressindicator.CircularProgressIndicator
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:indeterminate="true"
+                        app:indicatorColor="@color/white" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="@string/loading_list_message"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        android:textColor="@color/white" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </FrameLayout>
+    </FrameLayout>
+
+</LinearLayout>
