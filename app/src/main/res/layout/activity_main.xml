@@ -1,236 +1,162 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- ==========================================
-     【検索画面の改善】手順６: 検索画面 (MainActivity)
-     ★意図: 現場のアプリでよく見る「ツールバー + スクロールできる中身」の形にする。
-       ・一番外側は FrameLayout … 中身の上に、ローディング表示を「重ねる」ため
-       ・中身は NestedScrollView … 小さいスマホや横向きでも、はみ出さずにスクロールできる
-       ・文字の大きさ・太さは個別に決めず、テーマの文字スタイル(textAppearance)にそろえる
+     【ホーム画面】手順１: ホーム画面 (MainActivity)
+     ★意図: スマホのホーム画面の「ウィジェット」のように、
+       パーティ・出会った場所の「ちょっと見せ」を縦に並べる。
+       詳しい操作は、それぞれのボタンから別の画面で行う。
      ========================================== -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?android:attr/colorBackground"
+    android:orientation="vertical"
     tools:context=".MainActivity">
 
-    <LinearLayout
+    <!-- 上の帯 (ツールバー) + 検索欄
+         ★意図: 検索欄はツールバーの中に入れる。どの位置までスクロールしても、いつでも検索できる。
+         Toolbar の中に部品を書くと、左側から並び、右端にはメニュー(図鑑一覧)が置かれる。 -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_height="?attr/actionBarSize"
+        app:menu="@menu/menu_main">
 
-        <!-- 上の帯 (ツールバー)
-             ★意図: 一覧画面と同じ MaterialToolbar にして、アプリ全体の見た目をそろえる。
-             app:menu … 右上に「図鑑一覧」を出す(中身は res/menu/menu_main.xml)。 -->
-        <com.google.android.material.appbar.MaterialToolbar
-            android:id="@+id/toolbar"
+        <!-- ★意図:
+             Dense … ツールバーの高さに収まる、背の低い入力欄。
+             hintEnabled="false" … 上に浮かぶ見出しを使わず、入力欄の中に「図鑑番号 (例: 25)」と薄く出す。
+             endIconMode="custom" … 右端に虫めがねを置き、押したら検索する(Kotlin で動きを決める)。 -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilPokemonId"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            app:menu="@menu/menu_main"
-            app:title="@string/title_search" />
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            app:endIconContentDescription="@string/action_search"
+            app:endIconDrawable="@drawable/ic_search_24"
+            app:endIconMode="custom"
+            app:hintEnabled="false">
 
-        <!-- スクロールできる中身
-             ★意図: 高さ 0dp + layout_weight="1" で「ツールバーの残り全部」を使う。
-             fillViewport="true" … 中身が短いときも、画面の下まで背景を広げる。 -->
-        <androidx.core.widget.NestedScrollView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:fillViewport="true">
-
-            <LinearLayout
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etPokemonId"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingHorizontal="16dp"
-                android:paddingTop="8dp"
-                android:paddingBottom="24dp">
+                android:hint="@string/hint_pokemon_id"
+                android:imeOptions="actionSearch"
+                android:inputType="number"
+                android:maxLength="4"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+    </com.google.android.material.appbar.MaterialToolbar>
 
-                <!-- ==========================================
-                     検索エリア (入力欄 + 検索ボタン)
-                     ========================================== -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="24dp">
+
+            <!-- ==========================================
+                 パーティ (最大6匹)
+                 ★意図: 授業設計書では「お気に入りポケモン(手持ちパーティ)」。
+                   お気に入りとパーティは同じものとして、この1つにまとめる。
+                 ========================================== -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Material3.CardView.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <!-- ★意図:
-                         startIconDrawable … 入力欄の左に虫めがね。「ここは検索欄」とひと目でわかる。
-                         imeOptions="actionSearch" … キーボードの右下のボタンが「検索(虫めがね)」になる。
-                         maxLength="4" … 図鑑番号は最大4けたなので、それ以上は打てないようにする。 -->
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/tilPokemonId"
-                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        app:startIconDrawable="@drawable/ic_search_24">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/etPokemonId"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:hint="@string/hint_pokemon_id"
-                            android:imeOptions="actionSearch"
-                            android:inputType="number"
-                            android:maxLength="4"
-                            android:maxLines="1" />
-                    </com.google.android.material.textfield.TextInputLayout>
-
-                    <!-- ★意図: 入力欄(高さ56dp)と見た目の高さをそろえるため、
-                         ボタンの上下の透明な余白(inset)を 0 にして、高さを 56dp にする。 -->
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btSearch"
-                        android:layout_width="wrap_content"
-                        android:layout_height="56dp"
-                        android:layout_marginStart="12dp"
-                        android:insetTop="0dp"
-                        android:insetBottom="0dp"
-                        android:text="@string/action_search" />
-                </LinearLayout>
-
-                <!-- ==========================================
-                     検索結果エリア (カード)
-                     ★意図: 「画像・情報・鳴き声ボタン」は1匹分のまとまり。
-                       カードで囲むと、どこからどこまでが1つの結果なのかがひと目でわかる。
-                     ========================================== -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardResult"
-                    style="@style/Widget.Material3.CardView.Outlined"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp">
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:gravity="center_horizontal"
-                        android:orientation="vertical"
-                        android:padding="16dp">
-
-                        <ImageView
-                            android:id="@+id/ivPokemon"
-                            android:layout_width="180dp"
-                            android:layout_height="180dp"
-                            android:contentDescription="@string/cd_pokemon_image"
-                            android:scaleType="fitCenter" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
                         <TextView
-                            android:id="@+id/tvPokemonInfo"
-                            android:layout_width="match_parent"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:text="@string/default_pokemon_info"
-                            android:textAlignment="center"
-                            android:textAppearance="?attr/textAppearanceTitleLarge" />
+                            android:layout_weight="1"
+                            android:text="@string/home_section_party"
+                            android:textAppearance="?attr/textAppearanceTitleMedium" />
 
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btPlayApiCry"
-                            style="@style/Widget.Material3.Button.TonalButton"
-                            android:layout_width="match_parent"
+                        <TextView
+                            android:id="@+id/tvPartyCount"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="16dp"
-                            android:enabled="false"
-                            android:text="@string/action_play_cry"
-                            app:icon="@android:drawable/ic_media_play"
-                            app:iconGravity="textStart" />
+                            android:text="@string/home_party_count_empty"
+                            android:textAppearance="?attr/textAppearanceLabelLarge"
+                            android:textColor="?android:attr/textColorSecondary" />
                     </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
 
-                <!-- ==========================================
-                     BGM エリア
-                     ★意図: 区切り線の代わりに「BGM」という小見出しを置く。
-                       何のボタンなのかが文字でわかるほうが、使う人に親切。
-                     ========================================== -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="32dp"
-                    android:text="@string/section_bgm"
-                    android:textAppearance="?attr/textAppearanceTitleSmall"
-                    android:textColor="?attr/colorPrimary" />
+                    <TextView
+                        android:id="@+id/tvPartyEmpty"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/home_party_empty"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="?android:attr/textColorSecondary" />
+
+                    <!-- ★【授業で書く場所】(単元3) ここにパーティの一覧を置く -->
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btEditParty"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end"
+                        android:text="@string/action_edit_party" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ==========================================
+                 出会った場所
+                 ========================================== -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Material3.CardView.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:orientation="horizontal">
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btSamplePlay"
-                        android:layout_width="0dp"
+                    <TextView
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="6dp"
-                        android:layout_weight="1"
-                        android:text="@string/action_play_bg"
-                        app:icon="@android:drawable/ic_media_play"
-                        app:iconGravity="textStart" />
+                        android:text="@string/home_section_encounter"
+                        android:textAppearance="?attr/textAppearanceTitleMedium" />
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btStop"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
-                        android:layout_width="0dp"
+                    <TextView
+                        android:id="@+id/tvEncounterEmpty"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="6dp"
-                        android:layout_weight="1"
-                        android:enabled="false"
-                        android:text="@string/action_stop_bg"
-                        app:icon="@android:drawable/ic_media_pause"
-                        app:iconGravity="textStart" />
+                        android:layout_marginTop="8dp"
+                        android:text="@string/home_encounter_empty"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="?android:attr/textColorSecondary" />
+
+                    <!-- ★【授業で書く場所】(単元4) ここに出会った場所の記録を置く -->
                 </LinearLayout>
-            </LinearLayout>
-        </androidx.core.widget.NestedScrollView>
-    </LinearLayout>
-
-    <!-- ==========================================
-         ローディング画面 (通信中だけ表示する)
-         ★意図: 一番最後に書く + elevation を高くする → ツールバーも含めて、すべての上に重なる。
-           clickable="true" で、通信中は後ろのボタンを押せなくする。
-         ========================================== -->
-    <FrameLayout
-        android:id="@+id/loadingOverlay"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:clickable="true"
-        android:elevation="16dp"
-        android:focusable="true"
-        android:visibility="gone"
-        tools:visibility="visible">
-
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            app:cardBackgroundColor="@color/loading_scrim"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="0dp"
-            app:strokeWidth="0dp">
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingHorizontal="32dp"
-                android:paddingVertical="24dp">
-
-                <com.google.android.material.progressindicator.CircularProgressIndicator
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:indeterminate="true"
-                    app:indicatorColor="@color/white" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="@string/loading_message"
-                    android:textAppearance="?attr/textAppearanceTitleMedium"
-                    android:textColor="@color/white" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-    </FrameLayout>
-
-</FrameLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

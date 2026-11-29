@@ -30,6 +30,11 @@
             android:name=".PokemonListActivity"
             android:exported="false"
             android:parentActivityName=".MainActivity" />
+        <!--【詳細画面】手順１: 詳細画面を登録する(ホーム画面の検索から開く) -->
+        <activity
+            android:name=".PokemonDetailActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
     </application>
 
 </manifest>
