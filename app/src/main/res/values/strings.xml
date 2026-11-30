@@ -32,10 +32,8 @@
     <string name="title_pokemon_list">ポケモン図鑑</string>
     <string name="action_back">戻る</string>
     <string name="list_placeholder">ここにポケモンの一覧が表示されます</string>
-    <!--【一覧の状態表示】手順５: 読み込み中・エラー・取得結果の文言
-         ★意図: %1$d は「1番目に渡した数字をここに入れる」という穴あき。getString(R.string.list_loaded_count, 151) で使う -->
+    <!--【一覧の状態表示】手順５: 読み込み中・エラーの文言 -->
     <string name="loading_list_message">読み込み中…</string>
     <string name="error_list_load">一覧を読み込めませんでした。\n通信状況を確認してください</string>
     <string name="action_retry">再読み込み</string>
-    <string name="list_loaded_count">%1$d匹のデータを取得しました\n(ここを RecyclerView に置き換えます)</string>
 </resources>

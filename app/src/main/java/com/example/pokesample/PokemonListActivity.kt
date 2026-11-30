@@ -85,14 +85,19 @@ class PokemonListActivity : AppCompatActivity() {
                 return@launch
             }
 
-            // 成功: 何匹取れたかを仮の文字で表示する
+            // 成功
             Log.d("PokemonListActivity", "取得件数: ${pokemonList.size}  先頭: ${pokemonList.firstOrNull()}")
-            binding.tvPlaceholder.text = getString(R.string.list_loaded_count, pokemonList.size)
-            binding.tvPlaceholder.visibility = View.VISIBLE
 
-            //【一覧表示】授業で書く--- ここで RecyclerView にデータ(pokemonList)を渡す -----
-            // ★ヒント: まずは pokemonList の代わりに SampleData.pokemonList で表示できるか確かめるとよい
-
+            //【一覧表示】手順５--- 仮の文字を消して、板前さん(Adapter)をレーン(RecyclerView)に配属する -----
+            // ★意図: 一覧が出るので、「ここに一覧が表示されます」の仮の文字は消す(消さないと一覧の上に重なる)。
+            binding.tvPlaceholder.visibility = View.GONE
+            // ★意図: PokemonAdapter(ネタ帳) で板前さんを雇い、.adapter = でレーンに配属する。
+            //   配属された瞬間から、レーンが板前さんに「何種類？」「お皿を出して」「ネタを乗せて」と頼み始める。
+            //   (手順５では、まず手書きのサンプル SampleData.pokemonList(21匹)を渡して、「一覧の作り方」が正しいかを確かめた)
+            //【一覧表示】手順７--- ネタ帳を「手書きのサンプル(21匹)」から「通信で取れた151匹」に差し替える -----
+            // ★意図: 手順５で「一覧の作り方」が正しいことは確かめたので、ここで本物のデータに替える。
+            //   変えるのは渡すネタ帳(SampleData.pokemonList → pokemonList)だけで、Adapter の中身は1行も変えない。
+            binding.rvPokemon.adapter = PokemonAdapter(pokemonList)
         }
     }
 

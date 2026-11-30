@@ -1,8 +1,10 @@
 package com.example.pokesample
 
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import coil3.load
 import com.example.pokesample.databinding.ItemPokemonBinding
 
 // ==========================================
@@ -30,7 +32,16 @@ class PokemonViewHolder(
         val context = binding.root.context
         binding.tvNo.text = context.getString(R.string.format_pokemon_number, pokemon.id)
         binding.tvName.text = pokemon.name
-        // 画像は手順７で Coil を使って表示する
+
+        //【一覧表示】手順７--- 公式イラストを Coil で表示する -----
+        // ★意図: artworkUrl は PokemonSummary が番号から組み立ててくれる画像のURL。
+        //   load() は第1章の検索画面と同じ Coil の関数。ダウンロード→表示まで全部やってくれる。
+        //   使い回しの行でも安心な理由:
+        //   ・同じ ImageView に新しく load() すると、前の読み込みは自動でキャンセルされる
+        //   ・読み込みを始めるときに、前のポケモンの画像はいったん消される
+        //   → 別のポケモンの画像が残ったり、古い画像があとから上書きしたりしない。
+        //   一度読み込んだ画像は Coil が覚えておく(キャッシュ)ので、上に戻ったときはすぐに表示される。
+        binding.ivArtwork.load(pokemon.artworkUrl)
     }
 }
 
@@ -51,6 +62,11 @@ class PokemonAdapter(
     //   < > の中に「この板前さんが使うお皿の種類(PokemonViewHolder)」を書く。
     //   決まりを受け継ぐと、下の3つの仕事(override fun)を必ず書かなければならない。
 
+    //【一覧表示】手順６--- 作ったお皿の枚数を数えるための数取り器 -----
+    // ★意図: onCreateViewHolder が呼ばれるたびに 1 ずつ増やす。
+    //   「データの数」と「作られたお皿の数」が違うことを、Logcat で確かめるために使う。
+    private var createdCount = 0
+
     //【一覧表示】手順４--- ① 新しいお皿を棚から出す -----
     // ★意図: お皿のデザイン(item_pokemon.xml)から本物の1行分を組み立て(inflate)、シール(binding)ごとお皿(ViewHolder)にする。
     //   parent … このお皿を乗せるレーン(RecyclerView)。
@@ -58,6 +74,9 @@ class PokemonAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PokemonViewHolder {
         val inflater = LayoutInflater.from(parent.context)
         val binding = ItemPokemonBinding.inflate(inflater, parent, false)
+        //【一覧表示】手順６--- お皿を新しく作ったら、何枚目かを記録する -----
+        createdCount++
+        Log.d("PokemonAdapter", "★お皿を新しく作った: ${createdCount}枚目")
         return PokemonViewHolder(binding)
     }
 
@@ -67,6 +86,8 @@ class PokemonAdapter(
     //   並べ方はお皿が知っているので、板前さんは「このネタを乗せて」と bind に渡すだけ。
     override fun onBindViewHolder(holder: PokemonViewHolder, position: Int) {
         val pokemon = pokemonList[position]
+        //【一覧表示】手順６--- お皿にネタを乗せたら、何番のネタかを記録する -----
+        Log.d("PokemonAdapter", "  ネタを乗せた: position=$position (${pokemon.name})")
         holder.bind(pokemon)
     }
 
