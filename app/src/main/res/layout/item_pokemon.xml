@@ -1,15 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ==========================================
-     【一覧表示】手順１: 一覧の「1行分」の見た目 (お皿のデザイン)
-     ★意図: RecyclerView は、この1行分の型を何度も使い回して、151匹を並べる。
-       回転寿司でいえば「お皿のデザイン」。ネタ(ポケモンのデータ)はまだ乗っていない。
-       ファイル名を item_○○ にするのは「一覧の1項目」という意味の、現場でよく使う名前の付け方。
-     ========================================== -->
-
-<!-- 一番外側: カード (お皿の形)
-     ★最重要: layout_height は必ず wrap_content (中身の高さぴったり)。
-       match_parent にすると「1行 = 画面いっぱい」になり、1画面に1匹しか表示されなくなる。
-     layout_marginHorizontal / Vertical … カードの外側の余白。行と行のすき間になる。 -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     style="@style/Widget.Material3.CardView.Outlined"
@@ -18,7 +7,6 @@
     android:layout_marginHorizontal="16dp"
     android:layout_marginVertical="4dp">
 
-    <!-- カードの中身: 「画像 | 番号と名前」を横に並べる -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -26,9 +14,6 @@
         android:orientation="horizontal"
         android:padding="12dp">
 
-        <!-- ポケモンの画像 (ネタの置き場所①)
-             contentDescription="@null" … すぐ横に名前が書いてあるので、読み上げ機能で画像の説明は読まない
-             tools:src … Android Studio のプレビューの中だけに出す仮の画像。アプリを実行すると消える -->
         <ImageView
             android:id="@+id/ivArtwork"
             android:layout_width="72dp"
@@ -37,8 +22,6 @@
             android:scaleType="fitCenter"
             tools:src="@mipmap/ic_launcher" />
 
-        <!-- 番号と名前を縦に並べる
-             layout_width="0dp" + layout_weight="1" … 画像の残りの横幅を全部使う -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -46,8 +29,6 @@
             android:layout_weight="1"
             android:orientation="vertical">
 
-            <!-- 図鑑番号 (ネタの置き場所②)
-                 tools:text … プレビューの中だけに出す仮の文字。アプリを実行すると消える -->
             <TextView
                 android:id="@+id/tvNo"
                 android:layout_width="wrap_content"
@@ -56,7 +37,6 @@
                 android:textColor="?android:attr/textColorSecondary"
                 tools:text="No.025" />
 
-            <!-- 名前 (ネタの置き場所③) -->
             <TextView
                 android:id="@+id/tvName"
                 android:layout_width="wrap_content"

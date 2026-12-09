@@ -1,9 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ==========================================
-     【詳細画面】手順１: ポケモン詳細画面 (PokemonDetailActivity)
-     ★意図: 前のホーム画面にあった「検索結果のカード」(画像・番号と名前・鳴き声)を、この画面に移した。
-       一番外側を FrameLayout にして、中身の上にローディング表示を「重ねる」(第1章と同じ形)。
-     ========================================== -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -82,7 +77,6 @@
         </androidx.core.widget.NestedScrollView>
     </LinearLayout>
 
-    <!-- ローディング画面 (通信中だけ表示する。一番最後に書いて、すべての上に重ねる) -->
     <FrameLayout
         android:id="@+id/loadingOverlay"
         android:layout_width="match_parent"

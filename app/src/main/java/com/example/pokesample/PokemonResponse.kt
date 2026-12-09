@@ -9,15 +9,15 @@ data class PokemonResponse(
     val weight: Int,
     val cries: Cries,
     val sprites: Sprites,
-    val types: List<TypeSlot> // 複数形に修正
+    val types: List<TypeSlot>
 )
 
 data class Cries(
-    val latest: String? // 鳴き声のURLが無い場合(null)に備えて String? にしておく
+    val latest: String?
 )
 
 data class Sprites(
-    @SerializedName("front_default") // JSONとの結び付け目印を追加
+    @SerializedName("front_default")
     val frontDefault: String?
 )
 
@@ -26,5 +26,5 @@ data class TypeSlot(
 )
 
 data class TypeInfo(
-    val name: String // 句点を削除
+    val name: String
 )

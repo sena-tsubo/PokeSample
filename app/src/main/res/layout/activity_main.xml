@@ -1,10 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ==========================================
-     【ホーム画面】手順１: ホーム画面 (MainActivity)
-     ★意図: スマホのホーム画面の「ウィジェット」のように、
-       パーティ・出会った場所の「ちょっと見せ」を縦に並べる。
-       詳しい操作は、それぞれのボタンから別の画面で行う。
-     ========================================== -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -15,19 +9,12 @@
     android:orientation="vertical"
     tools:context=".MainActivity">
 
-    <!-- 上の帯 (ツールバー) + 検索欄
-         ★意図: 検索欄はツールバーの中に入れる。どの位置までスクロールしても、いつでも検索できる。
-         Toolbar の中に部品を書くと、左側から並び、右端にはメニュー(図鑑一覧)が置かれる。 -->
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         app:menu="@menu/menu_main">
 
-        <!-- ★意図:
-             Dense … ツールバーの高さに収まる、背の低い入力欄。
-             hintEnabled="false" … 上に浮かぶ見出しを使わず、入力欄の中に「図鑑番号 (例: 25)」と薄く出す。
-             endIconMode="custom" … 右端に虫めがねを置き、押したら検索する(Kotlin で動きを決める)。 -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilPokemonId"
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
@@ -65,11 +52,6 @@
             android:paddingTop="8dp"
             android:paddingBottom="24dp">
 
-            <!-- ==========================================
-                 パーティ (最大6匹)
-                 ★意図: 授業設計書では「お気に入りポケモン(手持ちパーティ)」。
-                   お気に入りとパーティは同じものとして、この1つにまとめる。
-                 ========================================== -->
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.Material3.CardView.Outlined"
                 android:layout_width="match_parent"
@@ -112,8 +94,6 @@
                         android:textAppearance="?attr/textAppearanceBodyMedium"
                         android:textColor="?android:attr/textColorSecondary" />
 
-                    <!-- ★【授業で書く場所】(単元3) ここにパーティの一覧を置く -->
-
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btEditParty"
                         style="@style/Widget.Material3.Button.TextButton"
@@ -124,9 +104,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- ==========================================
-                 出会った場所
-                 ========================================== -->
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.Material3.CardView.Outlined"
                 android:layout_width="match_parent"
@@ -153,8 +130,6 @@
                         android:text="@string/home_encounter_empty"
                         android:textAppearance="?attr/textAppearanceBodyMedium"
                         android:textColor="?android:attr/textColorSecondary" />
-
-                    <!-- ★【授業で書く場所】(単元4) ここに出会った場所の記録を置く -->
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>

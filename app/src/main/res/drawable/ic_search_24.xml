@@ -1,8 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--【検索画面の改善】手順６: 虫めがねアイコン (Material Icons の search)
-    ★意図: 画像(PNG)ではなく「線の形」を数式で書いた Vector Drawable。
-    どんな画面サイズでもぼやけず、ファイルも小さい。現場ではアイコンはほぼこの形式。
-    Android Studio の「New → Vector Asset」で、Google の公式アイコンから選んで作れる。 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"

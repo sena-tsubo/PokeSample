@@ -21,14 +21,12 @@ class PokeApiClient{
                 val url = "https://pokeapi.co/api/v2/pokemon/$query"
                 val request = Request.Builder().url(url).build()
                 httpClient.newCall(request).execute().use { response ->
-                    // ステータスコードが200番台(成功)かどうかをチェックする
                     if (!response.isSuccessful) {
                         Log.e("PokeApiClient", "APIエラー: HTTPステータス ${response.code}")
                         return@withContext null
                     }
                     
                     val result = response.body?.string() ?: return@withContext null
-                    //GsonのJSON文字列をPokemonResponseクラスに一発変換！
                     gson.fromJson(result, PokemonResponse::class.java)
                 }
             } catch (e: Exception){
@@ -38,13 +36,6 @@ class PokeApiClient{
         }
     }
 
-    // ==========================================
-    //【一覧データ】手順４: ポケモンの一覧をまとめて取得する
-    // ★意図: fetchPokemon(1匹ずつ)を151回呼ぶと、通信が151回になって遅いし、PokeAPI にも負担がかかる。
-    //   一覧APIなら「番号と名前のリスト」を1回の通信でまとめてもらえる。
-    //   limit = 何匹分ほしいか / offset = 何匹目の次からほしいか (0 なら最初から)
-    //   失敗したときは fetchPokemon と同じく null を返す。
-    // ==========================================
     suspend fun fetchPokemonList(limit: Int = 151, offset: Int = 0): List<PokemonSummary>? {
         return withContext(Dispatchers.IO) {
             try {
@@ -58,7 +49,6 @@ class PokeApiClient{
 
                     val json = response.body.string()
                     val listResponse = gson.fromJson(json, PokemonListResponse::class.java)
-                    // ★意図: JSON の1件ずつを PokemonSummary に変える。変えられなかったもの(null)は捨てる
                     listResponse.results.mapNotNull { it.toSummary() }
                 }
             } catch (e: Exception) {

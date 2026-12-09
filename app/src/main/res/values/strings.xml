@@ -1,18 +1,13 @@
 <resources>
     <string name="app_name">PokeSample</string>
-    <!--【検索画面の改善】手順６: ツールバーのタイトル・画面に直書きしていた文字をここに集める
-         ★意図: 文字を strings.xml に集めておくと、直すときはここだけで済む。
-         英語版を作るときも values-en/strings.xml を足すだけでよく、現場では必ずこうする。 -->
     <string name="action_play_cry">ポケモンの鳴き声を再生</string>
     <string name="cd_pokemon_image">検索したポケモンの画像</string>
     <string name="hint_pokemon_id">図鑑番号 (例: 25)</string>
     <string name="action_search">検索</string>
-    <!-- BGM の文言(設定画面で使う) -->
     <string name="action_play_bg">BGM再生</string>
     <string name="action_stop_bg">BGM停止</string>
     <string name="error_pokemon_not_found">ポケモンが見つかりませんでした。番号や通信状況を確認してください</string>
     <string name="loading_message">検索中…</string>
-    <!--【ホーム画面】手順１: ホーム画面の文言 -->
     <string name="home_section_party">パーティ</string>
     <string name="home_party_count_empty">0 / 6</string>
     <string name="home_party_empty">まだパーティにポケモンがいません</string>
@@ -21,18 +16,13 @@
     <string name="home_encounter_empty">まだ記録がありません</string>
     <string name="coming_soon">この機能は授業で作ります</string>
     <string name="error_invalid_number">1以上の番号を入力してください</string>
-    <!--【詳細画面】手順１: 詳細画面の文言
-         ★意図: %1$03d … 1番目の数字を3けたにそろえる(25 → 025)。%2$s … 2番目の文字(名前)を入れる。 -->
     <string name="title_pokemon_detail">ポケモンの詳細</string>
     <string name="format_pokemon_info">No.%1$03d  %2$s</string>
-    <!--【一覧表示】手順３: 一覧の1行に出す図鑑番号(25 → No.025) -->
     <string name="format_pokemon_number">No.%1$03d</string>
-    <!--【画面移動】手順３: 一覧画面で使う文言 -->
     <string name="action_open_list">図鑑一覧</string>
     <string name="title_pokemon_list">ポケモン図鑑</string>
     <string name="action_back">戻る</string>
     <string name="list_placeholder">ここにポケモンの一覧が表示されます</string>
-    <!--【一覧の状態表示】手順５: 読み込み中・エラーの文言 -->
     <string name="loading_list_message">読み込み中…</string>
     <string name="error_list_load">一覧を読み込めませんでした。\n通信状況を確認してください</string>
     <string name="action_retry">再読み込み</string>

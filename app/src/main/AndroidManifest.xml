@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <!-- インターネット接続に必要なコード -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:allowBackup="true"
@@ -22,15 +21,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <!--【画面移動】手順３: 一覧画面を登録する
-             ★意図: Activity は、ここに書かないと開けない(書き忘れるとアプリが落ちる)。
-             exported="false" … このアプリの中からだけ開ける(ほかのアプリからは開けない)。
-             parentActivityName … 「親は MainActivity」という関係を伝えておく。 -->
         <activity
             android:name=".PokemonListActivity"
             android:exported="false"
             android:parentActivityName=".MainActivity" />
-        <!--【詳細画面】手順１: 詳細画面を登録する(ホーム画面の検索から開く) -->
         <activity
             android:name=".PokemonDetailActivity"
             android:exported="false"
