@@ -35,4 +35,12 @@ data class PartyMember(
     val latitude: Double? = null,
     val longitude: Double? = null,
     val caughtAt: Long? = null
-)
+) {
+    //【Room】手順４--- タイプを「リスト」として読めるようにする -----
+    // ★意図: 表には List をそのまま入れられないので、保存は type1・type2 の2列のままにしておき、
+    //   使うときだけ ["grass", "poison"] のようなリストにする。
+    //   listOfNotNull … null を除いてリストにする(type2 が null なら ["electric"] のように1つだけ)。
+    //   get() = … で書いたプロパティは表の列にはならない(PokemonSummary の artworkUrl と同じ)。
+    val types: List<String>
+        get() = listOfNotNull(type1, type2)
+}
