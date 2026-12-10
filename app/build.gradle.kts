@@ -1,5 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
+    //【Room】手順１--- KSP を使う -----
+    // ★意図: KSP は、ビルドのときに @Dao や @Database を読んで、中身のコードを自動で作る道具。
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -51,4 +54,10 @@ dependencies {
     implementation(libs.coil)
     implementation(libs.coil.network.okhttp)
     implementation(libs.androidx.recyclerview)
+    //【Room】手順１--- Room を入れる -----
+    // ★意図: room-runtime … Room の本体 / room-ktx … suspend や Flow で使えるようにする部品
+    //   room-compiler … DAO などの中身を自動で作る部品。アプリには入らず、ビルドのときだけ使うので ksp(...) で書く
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
 }
