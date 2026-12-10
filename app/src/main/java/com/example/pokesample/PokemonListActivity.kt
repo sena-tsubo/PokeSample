@@ -1,5 +1,6 @@
 package com.example.pokesample
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -61,8 +62,21 @@ class PokemonListActivity : AppCompatActivity() {
             Log.d("PokemonListActivity", "取得件数: ${pokemonList.size}  先頭: ${pokemonList.firstOrNull()}")
 
             binding.tvPlaceholder.visibility = View.GONE
-            binding.rvPokemon.adapter = PokemonAdapter(pokemonList)
+            //【一覧表示】手順８--- 行がタップされたときの処理を Adapter に渡す -----
+            // ★意図: { pokemon -> … } の pokemon に、タップされた行のポケモンが届く。
+            binding.rvPokemon.adapter = PokemonAdapter(pokemonList) { pokemon ->
+                openDetail(pokemon.id)
+            }
         }
+    }
+
+    //【一覧表示】手順８--- タップされたポケモンの詳細画面を開く -----
+    // ★意図: ホームの検索(MainActivity.searchPokemon)と同じ Intent の書き方。
+    //   putExtra で「番号」を渡し、詳細画面は同じキー(EXTRA_POKEMON_ID)で取り出す。
+    private fun openDetail(pokemonId: Int) {
+        val intent = Intent(this, PokemonDetailActivity::class.java)
+        intent.putExtra(PokemonDetailActivity.EXTRA_POKEMON_ID, pokemonId)
+        startActivity(intent)
     }
 
     private suspend fun fetchListWithLoading(): List<PokemonSummary>? {
