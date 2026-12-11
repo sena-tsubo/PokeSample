@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--【検索画面の改善】手順６: ツールバー右上のメニュー
+    ★意図: 画面を移動するボタンは、画面の中ではなくツールバーの右上に置くのが定番。
+    showAsAction="always" … 「…」の中にしまわず、いつもツールバーに文字を出しておく。
+    第2章の後半(グリッド切り替え)でも、同じ「ツールバーのメニュー」を使う。 -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_open_list"
+        android:title="@string/action_open_list"
+        app:showAsAction="always" />
+</menu>
