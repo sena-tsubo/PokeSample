@@ -1,4 +1,4 @@
-package com.example.pokesample
+package com.example.pokesample.model
 
 import android.content.Context
 import androidx.room.Database

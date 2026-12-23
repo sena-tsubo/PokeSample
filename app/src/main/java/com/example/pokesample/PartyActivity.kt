@@ -7,6 +7,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.pokesample.databinding.ActivityPartyBinding
+import com.example.pokesample.model.PartyMember
 
 class PartyActivity : AppCompatActivity() {
 

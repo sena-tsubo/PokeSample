@@ -1,4 +1,4 @@
-package com.example.pokesample
+package com.example.pokesample.model
 
 import androidx.room.Dao
 import androidx.room.Delete

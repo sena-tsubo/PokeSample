@@ -12,6 +12,8 @@ import androidx.lifecycle.lifecycleScope
 import coil3.load
 import com.example.pokecrysample.media.SoundPlayerManager
 import com.example.pokesample.databinding.ActivityPokemonDetailBinding
+import com.example.pokesample.model.AppDatabase
+import com.example.pokesample.model.PartyMember
 import com.example.pokesample.network.PokeApiClient
 import kotlinx.coroutines.launch
 

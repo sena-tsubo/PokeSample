@@ -1,4 +1,4 @@
-package com.example.pokesample
+package com.example.pokesample.model
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

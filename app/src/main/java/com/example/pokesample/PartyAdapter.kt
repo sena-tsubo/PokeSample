@@ -5,6 +5,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import coil3.load
 import com.example.pokesample.databinding.ItemPokemonBinding
+import com.example.pokesample.model.PartyMember
 
 // ==========================================
 //【パーティ表示】6-2: パーティ用の ViewHolder と Adapter
