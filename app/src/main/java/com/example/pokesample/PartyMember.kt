@@ -20,18 +20,14 @@ data class PartyMember(
     val name: String,
 
     // ★意図: タイプは1つか2つ。2つ目がないポケモンもいるので type2 は「?」(null かもしれない)。
-    //   3-2 で「タイプで絞り込み」をするときに使う。
     val type1: String,
     val type2: String?,
 
-    // ★意図: ニックネームとメモは、パーティに入れた時点では空。3-2 の「更新(UPDATE)」で書き込む。
+    // ★意図: ニックネームとメモは、パーティに入れた時点では空。
     //   = null … 何も渡さなければ null にする(初期値)。
     val nickname: String? = null,
     val memo: String? = null,
 
-    // ★意図: 単元4(出会った場所)のための列。今は使わないので null のまま。
-    //   あとから列を足すと Room がエラーにするので、最初から作っておく。
-    //   caughtAt … 出会った日時。1970年1月1日からのミリ秒(System.currentTimeMillis() の値)で保存する。
     val latitude: Double? = null,
     val longitude: Double? = null,
     val caughtAt: Long? = null

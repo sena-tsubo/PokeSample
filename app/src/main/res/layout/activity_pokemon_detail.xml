@@ -71,6 +71,16 @@
                             android:text="@string/action_play_cry"
                             app:icon="@android:drawable/ic_media_play"
                             app:iconGravity="textStart" />
+
+                        <!--【パーティ追加】手順５: 「パーティに入れる」ボタン
+                             ★意図: 詳細が読み込まれるまで(ポケモンのデータがない間)は enabled=false で押せない。 -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btAddParty"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:enabled="false"
+                            android:text="@string/action_add_party" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
