@@ -17,4 +17,17 @@
         app:navigationIcon="?attr/homeAsUpIndicator"
         app:title="@string/title_party" />
 
+    <!--【パーティ表示】6-2: パーティの一覧(RecyclerView)
+         ★意図: 第2章の一覧画面と同じ。レーンは match_parent、1行(item_pokemon.xml)は wrap_content。
+         tools:listitem … プレビューの中だけ、1行の見た目を3つ並べて見せる。 -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvParty"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingVertical="8dp"
+        tools:itemCount="3"
+        tools:listitem="@layout/item_pokemon" />
+
 </LinearLayout>
