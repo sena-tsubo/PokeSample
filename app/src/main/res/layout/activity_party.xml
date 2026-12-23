@@ -1,9 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ==========================================
-     【パーティ表示】6-1: パーティ画面 (PartyActivity) の枠
-     ★意図: 今は「ツールバー」だけの空の画面。第2章の一覧画面と同じ「上にツールバー、下に中身」の形にしておく。
-       中身(一覧)は 6-2 から置いていく。
-     ========================================== -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
