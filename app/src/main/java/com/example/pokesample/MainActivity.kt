@@ -55,8 +55,10 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        //【パーティ表示】6-1--- 「編成する」を押したら、パーティ画面を開く -----
+        // ★意図: 「図鑑一覧」を開くときと同じ Intent の書き方。
         binding.btEditParty.setOnClickListener {
-            Toast.makeText(this, R.string.coming_soon, Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, PartyActivity::class.java))
         }
     }
 

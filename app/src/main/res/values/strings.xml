@@ -26,6 +26,7 @@
     <string name="loading_list_message">読み込み中…</string>
     <string name="error_list_load">一覧を読み込めませんでした。\n通信状況を確認してください</string>
     <string name="action_retry">再読み込み</string>
+    <string name="title_party">パーティ</string>
     <string name="action_add_party">パーティに入れる</string>
     <string name="party_added">%1$s をパーティに入れました</string>
     <string name="party_already">%1$s はもうパーティにいます</string>

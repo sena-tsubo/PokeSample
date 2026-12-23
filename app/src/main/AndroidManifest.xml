@@ -25,6 +25,11 @@
             android:name=".PokemonListActivity"
             android:exported="false"
             android:parentActivityName=".MainActivity" />
+        <!--【パーティ表示】6-1: パーティ画面を登録する（登録しないと、開こうとした瞬間にアプリが落ちる） -->
+        <activity
+            android:name=".PartyActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
         <activity
             android:name=".PokemonDetailActivity"
             android:exported="false"
