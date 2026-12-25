@@ -42,10 +42,6 @@ class PartyActivity : AppCompatActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 dao.getAll().collect { partyList ->
                     binding.rvParty.adapter = PartyAdapter(partyList)
-
-                    //【パーティ表示】6-5--- 0匹のときだけ「空です」を見せる -----
-                    // ★意図: 真っ白な画面では、空なのか壊れたのか分からない。お店でいう「準備中」の札を出す。
-                    //   リストが届くたびに決め直す。VISIBLE … 見せる / GONE … 隠す(場所も取らない)。
                     binding.tvPartyEmpty.visibility =
                         if (partyList.isEmpty()) View.VISIBLE else View.GONE
                 }
