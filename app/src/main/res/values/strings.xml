@@ -28,6 +28,10 @@
     <string name="action_retry">再読み込み</string>
     <string name="title_party">パーティ</string>
     <string name="party_empty">パーティは空です。\n詳細画面からポケモンを入れてみましょう</string>
+    <string name="party_remove_title">パーティから外す</string>
+    <string name="party_remove_message">%1$s をパーティから外しますか？</string>
+    <string name="action_remove">外す</string>
+    <string name="action_cancel">キャンセル</string>
     <string name="action_add_party">パーティに入れる</string>
     <string name="party_added">%1$s をパーティに入れました</string>
     <string name="party_already">%1$s はもうパーティにいます</string>
