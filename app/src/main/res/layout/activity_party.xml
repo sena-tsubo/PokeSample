@@ -17,14 +17,35 @@
         app:navigationIcon="?attr/homeAsUpIndicator"
         app:title="@string/title_party" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvParty"
+    <!--【パーティ表示】6-5: 一覧と「空です」の文字を、同じ場所に重ねる
+         ★意図: LinearLayout は順番に並べる箱、FrameLayout は重ねる箱。残りの高さ(weight)は FrameLayout が受け取る。 -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:clipToPadding="false"
-        android:paddingVertical="8dp"
-        tools:itemCount="3"
-        tools:listitem="@layout/item_pokemon" />
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvParty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingVertical="8dp"
+            tools:itemCount="3"
+            tools:listitem="@layout/item_pokemon" />
+
+        <!-- ★意図: 最初は gone(隠す)。読み終わる前に「空です」が一瞬見えるのを防ぐ。 -->
+        <TextView
+            android:id="@+id/tvPartyEmpty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:padding="24dp"
+            android:text="@string/party_empty"
+            android:textAppearance="?attr/textAppearanceBodyLarge"
+            android:textColor="?android:attr/textColorSecondary"
+            android:visibility="gone"
+            tools:visibility="visible" />
+    </FrameLayout>
 
 </LinearLayout>
